@@ -1,17 +1,19 @@
 export function Footer() {
- return <footer id="contact" className="section-pad contact-slide">
-  <div className="contact-copy">
-   <h2>Давайте <br/>обсуждать <br/>искусство!</h2>
-
-  </div>
-  <figure className="contact-portrait">
-   <svg viewBox="160 340 693 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Анастасия Ленская в мастерской">
-    <image href="/images/anastasia-studio.jpg" width="853" height="1280"/>
-   </svg>
-  </figure>
-   <div className="contact-links">
-    <a href="https://t.me/alenskaya" target="_blank" rel="noopener noreferrer" className="contact-cta">Написать мне в Telegram <span aria-hidden="true">↗</span></a>
-    <a href="https://t.me/+6geBESugnlA0N2Ji" target="_blank" rel="noopener noreferrer" className="contact-cta">Группа в Telegram <span aria-hidden="true">↗</span></a>
+ return <footer id="contact" className="portfolio-contact" aria-labelledby="contact-title">
+  <div className="portfolio-contact-copy">
+   <h2 id="contact-title">КОНТАКТЫ</h2>
+   <p className="portfolio-contact-name">Анастасия Ленская</p>
+   <div className="portfolio-socials">
+    <a href="https://www.instagram.com/lenskaya_anastasia/" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@lenskaya_anastasia ↗</a>
+    <a href="https://t.me/alenskaya" target="_blank" rel="noopener noreferrer"><span>Telegram</span>@alenskaya ↗</a>
    </div>
+   <section className="portfolio-publications" aria-labelledby="publications-title">
+    <h3 id="publications-title">ПУБЛИКАЦИИ</h3>
+    <a href="https://www.artmajeur.com/anastasia-lenskaya" target="_blank" rel="noopener noreferrer"><h4>ARTMAJEUR ↗</h4><p>Профиль художницы Anastasia Lenskaya<br/>Работы Sleep («Спи») и Burnout («Выгорание»)</p></a>
+    <a href="https://cube.market/artists/nastia-lenskaia" target="_blank" rel="noopener noreferrer"><h4>CUBE.MARKET ↗</h4><p>Страница автора: Настя Ленская<br/>Диптих «Выгорание», 60 × 80 см; «Спи», 30 × 40 см</p></a>
+   </section>
+  </div>
+  <figure className="portfolio-contact-photo"><img src="/images/anastasia-hero-portfolio.jpg" alt="Анастасия Ленская" width="1024" height="1280"/></figure>
+  <a href="https://t.me/alenskaya" target="_blank" rel="noopener noreferrer" className="portfolio-contact-action">Написать в Telegram <span aria-hidden="true">↗</span></a>
  </footer>;
 }

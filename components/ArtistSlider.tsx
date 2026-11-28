@@ -1,11 +1,16 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Hero } from './Hero';
-import { Gallery } from './Gallery';
-import { About } from './About';
+import { ThinkingProject } from './ThinkingProject';
+import { ThinkingGallery } from './ThinkingGallery';
+import { ThinkingInstallation } from './ThinkingInstallation';
+import { Burnout } from './Burnout';
+import { Sleep } from './Sleep';
+import { Exhibitions } from './Exhibitions';
+import { ArtworkViewer } from './ArtworkViewer';
 import { Footer } from './Footer';
-const slides = ['Знакомство', 'Художница и работа', 'Работы', 'О художнице', 'Контакт'];
-const hashes = ['', 'favorite', 'works', 'about', 'contact'];
+const slides = ['Знакомство', 'Образ мышления', 'Работы', 'Экспозиция', 'Выгорание', 'Спи', 'Выставки', 'Контакт'];
+const hashes = ['', 'favorite', 'works', 'about', 'burnout', 'sleep', 'exhibitions', 'contact'];
 export function ArtistSlider() {
  const track = useRef<HTMLDivElement>(null);
  const [active, setActive] = useState(0);
@@ -97,14 +102,13 @@ export function ArtistSlider() {
  onPointerLeave={event=>{if(drag.current && !drag.current.moved)finishDrag(event,true);}}
  onDragStart={event=>event.preventDefault()}
  onClickCapture={event=>{if(suppressClick.current){event.preventDefault();event.stopPropagation();suppressClick.current=false;}}} aria-label="Слайды сайта Анастасии Ленской" aria-roledescription="карусель" onKeyDown={e=>{if(e.target!==e.currentTarget || document.querySelector('dialog[open]'))return; if(e.key==='ArrowRight'){e.preventDefault();go(active+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(active-1);}}} onScroll={()=>{const node=track.current;if(node && !drag.current && node.dataset.settling!=='true')setActive(Math.round(node.scrollLeft/node.clientWidth));}}>
- <div className="site-slide intro-slide" role="group" aria-label="1 из 5 — Знакомство" inert={active!==0}><Hero/></div>
- <div className="site-slide favorite-slide" role="group" aria-label="2 из 5 — Художница и работа" inert={active!==1}>
-  <section className="artist-diptych" aria-labelledby="diptych-title"><div className="diptych-heading"><h2 id="diptych-title">Выгорание №1</h2><span className="diptych-index" aria-hidden="true">02</span></div>
-  <div className="diptych-images"><figure className="diptych-portrait"><div className="diptych-image"><img src="/images/anastasia.webp" alt="Анастасия Ленская держит лицо руками" width="720" height="668"/></div></figure><figure className="diptych-art"><div className="diptych-image"><img src="/images/lenskaya-vygoranie1.jpg" alt="Картина «Выгорание №1»"/></div><figcaption><strong>Выгорание №1</strong><span>2024 / 60 × 80 см</span></figcaption></figure></div>
-  </section>
- </div>
- <div className="site-slide" role="group" aria-label="3 из 5 — Работы" inert={active!==2}><Gallery/></div>
- <div className="site-slide" role="group" aria-label="4 из 5 — О художнице" inert={active!==3}><About/></div>
- <div className="site-slide" role="group" aria-label="5 из 5 — Контакт" inert={active!==4}><Footer/></div>
- </div><div className="slide-controls"><span className="slide-counter" aria-live="polite">{String(active+1).padStart(2,'0')} <span>/ 05</span></span><div className="slide-tabs" aria-label="Выбрать слайд">{slides.map((title,i)=><button key={title} aria-label={`${i+1}. ${title}`} aria-current={active===i?'step':undefined} onClick={()=>go(i)}><span/></button>)}</div><div className="slide-arrows"><button aria-label="Предыдущий слайд" onClick={()=>go(active-1)}>←</button><button aria-label="Следующий слайд" onClick={()=>go(active+1)}>→</button></div></div></main>;
+ <div className="site-slide intro-slide" role="group" aria-label="1 из 8 — Знакомство" inert={active!==0}><Hero/></div>
+ <div className="site-slide favorite-slide" role="group" aria-label="2 из 8 — Образ мышления" inert={active!==1}><ThinkingProject/></div>
+ <div className="site-slide" role="group" aria-label="3 из 8 — Работы" inert={active!==2}><ThinkingGallery/></div>
+ <div className="site-slide" role="group" aria-label="4 из 8 — Экспозиция" inert={active!==3}><ThinkingInstallation/></div>
+ <div className="site-slide" role="group" aria-label="5 из 8 — Выгорание" inert={active!==4}><Burnout/></div>
+ <div className="site-slide" role="group" aria-label="6 из 8 — Спи" inert={active!==5}><Sleep/></div>
+ <div className="site-slide" role="group" aria-label="7 из 8 — Выставки" inert={active!==6}><Exhibitions/></div>
+ <div className="site-slide" role="group" aria-label="8 из 8 — Контакт" inert={active!==7}><Footer/></div>
+ </div><div className="slide-controls"><span className="slide-counter" aria-live="polite">{String(active+1).padStart(2,'0')} <span>/ {String(slides.length).padStart(2,'0')}</span></span><div className="slide-tabs" aria-label="Выбрать слайд">{slides.map((title,i)=><button key={title} aria-label={`${i+1}. ${title}`} aria-current={active===i?'step':undefined} onClick={()=>go(i)}><span/></button>)}</div><div className="slide-arrows"><button aria-label="Предыдущий слайд" onClick={()=>go(active-1)}>←</button><button aria-label="Следующий слайд" onClick={()=>go(active+1)}>→</button></div></div><ArtworkViewer/></main>;
 }
